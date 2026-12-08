@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import WhatsAppIcon from './WhatsAppIcon'
-import logoHorizontal from '../assets/logo-horizontal.jpeg'
+import logoHorizontal from '../assets/logo-horizontal.webp'
+import { trackWhatsAppClick } from '../lib/analytics'
 
 const WA = 'https://wa.me/5522998491818?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20trabalho%20da%20dra.%20Raiane.%20%F0%9F%AB%80'
 
@@ -112,6 +113,7 @@ export default function Navbar() {
               }}
               onMouseEnter={e => { e.currentTarget.style.background = '#1da851'; e.currentTarget.style.transform = 'translateY(-1px)' }}
               onMouseLeave={e => { e.currentTarget.style.background = '#25d366'; e.currentTarget.style.transform = 'translateY(0)' }}
+              onClick={() => trackWhatsAppClick('navbar_desktop')}
             >
               <WhatsAppIcon size={14} />
               Agendar
@@ -150,7 +152,7 @@ export default function Navbar() {
                     }}
                   >{l.label}</a>
                 ))}
-                <a href={WA} target="_blank" rel="noopener noreferrer" className="btn-whatsapp" style={{ justifyContent: 'center', marginTop: 12 }}>
+                <a href={WA} target="_blank" rel="noopener noreferrer" className="btn-whatsapp" style={{ justifyContent: 'center', marginTop: 12 }} onClick={() => trackWhatsAppClick('navbar_mobile')}>
                   <WhatsAppIcon size={16} />
                   Agendar Consulta
                 </a>

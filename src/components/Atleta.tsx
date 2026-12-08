@@ -1,9 +1,9 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
-import corridaDois from '../assets/corrida-raiane-2.jpeg'
-import corridaTres from '../assets/corrida-raiane-3.jpeg'
-import corridaQuatro from '../assets/corrida-raiane-4.jpeg'
-import corridaCinco from '../assets/corrida-raiane-5.jpeg'
+import corridaDois from '../assets/corrida-raiane-2.webp'
+import corridaTres from '../assets/corrida-raiane-3.webp'
+import corridaQuatro from '../assets/corrida-raiane-4.webp'
+import corridaCinco from '../assets/corrida-raiane-5.webp'
 
 const stats = [
   { value: '2', label: 'Meias maratonas concluídas' },

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence, useInView } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Star, ExternalLink } from 'lucide-react'
-import fotoComputador from '../assets/foto-com-computador-raiane.jpeg'
+import fotoComputador from '../assets/foto-com-computador-raiane.webp'
 
 const GOOGLE = 'https://www.google.com/maps/place/Raiane+Fonseca+Silva+Herdy/@-22.5285777,-41.955744,15z/data=!4m16!1m9!3m8!1s0x97b3b68f3da677:0x876570a7a3f11af6!2sRaiane+Fonseca+Silva+Herdy!8m2!3d-22.5285777!4d-41.955744!9m1!1b1!16s%2Fg%2F11vyylkvp0'
 
@@ -239,13 +239,17 @@ export default function Depoimentos() {
       </div>
 
       <style>{`
-        @media (max-width: 900px) {
+        @media (max-width: 767px) {
           #depoimentos .container > div:first-child { grid-template-columns: 1fr !important; gap: 28px !important; }
           #depoimentos .container > div:first-child > div:first-child { order: -1 !important; }
           #depoimentos .container > div:first-child > div:first-child img { height: 380px !important; object-fit: cover; object-position: center 40%; }
+          #depoimentos .container > div:nth-child(2) > div > div > div { grid-template-columns: 1fr !important; }
+        }
+        @media (min-width: 768px) and (max-width: 900px) {
+          #depoimentos .container > div:first-child { grid-template-columns: 1fr 1.3fr !important; gap: 24px !important; }
+          #depoimentos .container > div:first-child > div:first-child img { height: auto !important; }
         }
         @media (max-width: 960px) {
-          #depoimentos .container > div:nth-child(2) > div > div > div { grid-template-columns: 1fr !important; }
           #depoimentos .container > div:nth-child(2) > button:first-of-type { left: -20px !important; }
           #depoimentos .container > div:nth-child(2) > button:last-of-type { right: -20px !important; }
         }

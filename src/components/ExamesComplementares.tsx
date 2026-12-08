@@ -1,6 +1,7 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { CheckCircle2, MessageCircle } from 'lucide-react'
+import { trackWhatsAppClick } from '../lib/analytics'
 
 const WA = 'https://wa.me/5522998491818?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20trabalho%20da%20dra.%20Raiane.%20%F0%9F%AB%80'
 
@@ -100,6 +101,7 @@ export default function ExamesComplementares() {
                   }}
                   onMouseEnter={e2 => { e2.currentTarget.style.background = e.color; e2.currentTarget.style.color = 'white' }}
                   onMouseLeave={e2 => { e2.currentTarget.style.background = 'transparent'; e2.currentTarget.style.color = e.color }}
+                  onClick={() => trackWhatsAppClick('exames_complementares')}
                 >
                   <MessageCircle size={12} />
                   Agendar Agora

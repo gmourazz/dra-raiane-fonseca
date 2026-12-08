@@ -2,6 +2,7 @@ import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { Heart, Activity, Stethoscope, CheckCircle2 } from 'lucide-react'
 import WhatsAppIcon from './WhatsAppIcon'
+import { trackWhatsAppClick } from '../lib/analytics'
 
 const WA = 'https://wa.me/5522998491818?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20trabalho%20da%20dra.%20Raiane.%20%F0%9F%AB%80'
 
@@ -134,7 +135,7 @@ export default function Checkups() {
           initial={{ opacity: 0, y: 16 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.55, duration: 0.6 }}
           style={{ textAlign: 'center' }}
         >
-          <a href={WA} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
+          <a href={WA} target="_blank" rel="noopener noreferrer" className="btn-whatsapp" onClick={() => trackWhatsAppClick('checkups')}>
             <WhatsAppIcon size={17} />
             Agendar meu check-up
           </a>
@@ -144,6 +145,9 @@ export default function Checkups() {
       <style>{`
         @media (max-width: 960px) {
           #checkups .container > div:nth-child(4) { grid-template-columns: 1fr !important; }
+        }
+        @media (min-width: 768px) and (max-width: 900px) {
+          #checkups .container > div:nth-child(4) { max-width: 560px !important; margin: 0 auto !important; }
         }
       `}</style>
     </section>

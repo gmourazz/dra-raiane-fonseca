@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react'
 import { motion, AnimatePresence, useInView } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
-import duvidsFoto from '../assets/duvidas-raiane.jpeg'
+import duvidsFoto from '../assets/duvidas-raiane.webp'
 
 const faqs = [
   { q: 'Dra. Raiane atende plano de saúde?', a: <>Todos os meus atendimentos são <strong>particulares</strong>, pois acredito que uma abordagem integral, cuidadosa e sem pressa é fundamental para criar uma linha de cuidado, o que não é compatível com consultas rápidas de convênio.</> },
@@ -23,7 +23,7 @@ export default function FAQ() {
       <div
         className="container"
         ref={ref}
-        style={{ display: 'grid', gridTemplateColumns: '1fr 1.5fr', gap: 72, alignItems: 'start' }}
+        style={{ display: 'grid', gridTemplateColumns: '1fr 1.5fr', gridTemplateAreas: '"img title" "img accordion"', gap: 72, alignItems: 'start' }}
       >
 
         {/* ==================== FOTO ==================== */}
@@ -31,7 +31,7 @@ export default function FAQ() {
           initial={{ opacity: 0, x: -50 }}
           animate={inView ? { opacity: 1, x: 0 } : {}}
           transition={{ duration: 0.8, ease: 'easeOut' }}
-          style={{ position: 'relative', top: 8 }}
+          style={{ position: 'relative', top: 8, gridArea: 'img' }}
         >
           <div style={{
             position: 'absolute', bottom: 20, left: -16,
@@ -48,72 +48,76 @@ export default function FAQ() {
           </div>
         </motion.div>
 
-        {/* ==================== ACCORDION ==================== */}
-        <div>
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7 }}
-            style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(2.2rem, 3.2vw, 3rem)', fontWeight: 600, color: 'var(--teal)', lineHeight: 1.1, marginBottom: 40 }}
-          >Dúvidas<br />Frequentes</motion.h2>
+        <motion.h2
+          initial={{ opacity: 0, y: 30 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7 }}
+          style={{ gridArea: 'title', fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(2.2rem, 3.2vw, 3rem)', fontWeight: 600, color: 'var(--teal)', lineHeight: 1.1, marginBottom: 40 }}
+        >Dúvidas<br />Frequentes</motion.h2>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            {faqs.map((faq, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: i * 0.08, duration: 0.55 }}
+        {/* ==================== ACCORDION ==================== */}
+        <div style={{ gridArea: 'accordion', display: 'flex', flexDirection: 'column', gap: 12 }}>
+          {faqs.map((faq, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: i * 0.08, duration: 0.55 }}
+              style={{
+                background: 'white', borderRadius: 16, overflow: 'hidden',
+                boxShadow: open === i ? '0 4px 20px rgba(53,92,101,0.12)' : '0 2px 8px rgba(0,0,0,0.04)',
+                border: open === i ? '1px solid rgba(53,92,101,0.25)' : '1px solid transparent',
+                transition: 'box-shadow 0.25s, border-color 0.25s',
+              }}
+            >
+              <button
+                onClick={() => setOpen(open === i ? null : i)}
                 style={{
-                  background: 'white', borderRadius: 16, overflow: 'hidden',
-                  boxShadow: open === i ? '0 4px 20px rgba(53,92,101,0.12)' : '0 2px 8px rgba(0,0,0,0.04)',
-                  border: open === i ? '1px solid rgba(53,92,101,0.25)' : '1px solid transparent',
-                  transition: 'box-shadow 0.25s, border-color 0.25s',
+                  width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                  padding: '18px 22px', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left', gap: 16,
                 }}
               >
-                <button
-                  onClick={() => setOpen(open === i ? null : i)}
-                  style={{
-                    width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                    padding: '18px 22px', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left', gap: 16,
-                  }}
-                >
-                  <span style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 700, fontSize: 14, color: open === i ? '#355c65' : '#2c2c2c', transition: 'color 0.2s' }}>
-                    {faq.q}
-                  </span>
-                  <motion.div animate={{ rotate: open === i ? 180 : 0 }} transition={{ duration: 0.3 }}>
-                    <ChevronDown size={19} color={open === i ? '#355c65' : '#8a8a8a'} />
-                  </motion.div>
-                </button>
+                <span style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 700, fontSize: 14, color: open === i ? '#355c65' : '#2c2c2c', transition: 'color 0.2s' }}>
+                  {faq.q}
+                </span>
+                <motion.div animate={{ rotate: open === i ? 180 : 0 }} transition={{ duration: 0.3 }}>
+                  <ChevronDown size={19} color={open === i ? '#355c65' : '#8a8a8a'} />
+                </motion.div>
+              </button>
 
-                <AnimatePresence>
-                  {open === i && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: 'easeInOut' }}
-                      style={{ overflow: 'hidden' }}
-                    >
-                      <div style={{ padding: '0 22px 20px' }}>
-                        <div style={{ height: 1, background: 'rgba(53,92,101,0.12)', marginBottom: 14 }} />
-                        <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: 13, color: '#4f4f4f', lineHeight: 1.78 }}>{faq.a}</p>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            ))}
-          </div>
+              <AnimatePresence>
+                {open === i && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3, ease: 'easeInOut' }}
+                    style={{ overflow: 'hidden' }}
+                  >
+                    <div style={{ padding: '0 22px 20px' }}>
+                      <div style={{ height: 1, background: 'rgba(53,92,101,0.12)', marginBottom: 14 }} />
+                      <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: 13, color: '#4f4f4f', lineHeight: 1.78 }}>{faq.a}</p>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          ))}
         </div>
       </div>
 
       <style>{`
-        @media (max-width: 900px) {
-          #faq .container { grid-template-columns: 1fr !important; gap: 28px !important; }
+        @media (max-width: 767px) {
+          #faq .container { grid-template-columns: 1fr !important; grid-template-areas: "img" "title" "accordion" !important; gap: 28px !important; }
           #faq .container > div:first-child { top: 0 !important; }
           #faq .container > div:first-child > div:first-child { display: none !important; }
           #faq .container > div:first-child img { height: 420px !important; object-position: top center !important; }
+        }
+        @media (min-width: 768px) and (max-width: 900px) {
+          #faq .container { grid-template-columns: 0.9fr 1.3fr !important; grid-template-areas: "img title" "img accordion" !important; gap: 16px 24px !important; }
+          #faq .container > div:first-child { top: 0 !important; }
+          #faq .container > div:first-child img { height: auto !important; object-position: top center !important; }
+          #faq .container > h2 { font-size: 2.8rem !important; }
         }
       `}</style>
     </section>

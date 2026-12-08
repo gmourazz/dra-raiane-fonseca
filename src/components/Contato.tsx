@@ -2,6 +2,7 @@ import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { MapPin, Phone, Mail, AtSign, Navigation } from 'lucide-react'
 import WhatsAppIcon from './WhatsAppIcon'
+import { trackWhatsAppClick } from '../lib/analytics'
 const WA = 'https://wa.me/5522998491818?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20trabalho%20da%20dra.%20Raiane.%20%F0%9F%AB%80'
 const MAPS_LINK = 'https://www.google.com/maps/place/OSTRACOR+-+Dra.+Raiane+Fonseca/@-22.5285777,-41.955744,15z'
 
@@ -82,6 +83,7 @@ export default function Contato() {
                     }}
                     onMouseEnter={e => (e.currentTarget.style.background = 'rgba(53,92,101,0.04)')}
                     onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
+                    onClick={() => { if (c.label === 'WhatsApp') trackWhatsAppClick('contato_row') }}
                   >
                     <div style={{ width: 38, height: 38, borderRadius: 10, background: c.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                       <Icon size={16} color={c.color} />
@@ -97,7 +99,7 @@ export default function Contato() {
 
             {/* CTAs */}
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 'auto' }}>
-              <a href={WA} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
+              <a href={WA} target="_blank" rel="noopener noreferrer" className="btn-whatsapp" onClick={() => trackWhatsAppClick('contato_cta')}>
                 <WhatsAppIcon size={16} />
                 Agendar Consulta
               </a>

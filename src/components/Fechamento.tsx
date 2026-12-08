@@ -1,7 +1,8 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { MessageCircle } from 'lucide-react'
-import corridaFoto from '../assets/corrida-raiane-1.jpeg'
+import corridaFoto from '../assets/corrida-raiane-1.webp'
+import { trackWhatsAppClick } from '../lib/analytics'
 
 const WA = 'https://wa.me/5522998491818?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20trabalho%20da%20dra.%20Raiane.%20%F0%9F%AB%80'
 
@@ -108,6 +109,7 @@ export default function Fechamento() {
           transition={{ delay: 0.65, duration: 0.6 }}
           className="btn-whatsapp"
           style={{ fontSize: 13, padding: '18px 44px' }}
+          onClick={() => trackWhatsAppClick('fechamento')}
         >
           <MessageCircle size={18} />
           Agendar minha avaliação

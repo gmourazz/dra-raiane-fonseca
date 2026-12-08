@@ -2,7 +2,8 @@ import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { Dumbbell, Apple, Moon, Wind, Users, Sparkles, Ban, Brain } from 'lucide-react'
 import WhatsAppIcon from './WhatsAppIcon'
-import corridafoto from '../assets/corrida-raiane-2.jpeg'
+import corridafoto from '../assets/corrida-raiane-2.webp'
+import { trackWhatsAppClick } from '../lib/analytics'
 
 const WA = 'https://wa.me/5522998491818?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20trabalho%20da%20dra.%20Raiane.%20%F0%9F%AB%80'
 
@@ -188,7 +189,7 @@ export default function PorQueEscolher() {
           transition={{ delay: 0.6, duration: 0.6 }}
           style={{ textAlign: 'center' }}
         >
-          <a href={WA} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
+          <a href={WA} target="_blank" rel="noopener noreferrer" className="btn-whatsapp" onClick={() => trackWhatsAppClick('por_que_escolher')}>
             <WhatsAppIcon size={18} />
             Agendar Consulta Particular
           </a>

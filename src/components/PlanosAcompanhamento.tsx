@@ -2,8 +2,8 @@ import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { ClipboardList, Target, LineChart, TrendingUp, Heart, Layers } from 'lucide-react'
 import WhatsAppIcon from './WhatsAppIcon'
-import planosFoto from '../assets/raiane-planos-de-acompanhamento.jpeg'
-import planosFotoDois from '../assets/raiane-planos-de-acompanhamento-dois.jpeg'
+import planosFoto from '../assets/raiane-planos-de-acompanhamento.webp'
+import planosFotoDois from '../assets/raiane-planos-de-acompanhamento-dois.webp'
 
 
 const etapas = [
@@ -338,6 +338,9 @@ export default function PlanosAcompanhamento() {
         @media (max-width: 560px) {
           #planos .planos-steps-grid { grid-template-columns: 1fr !important; }
           #planos .planos-steps { margin-bottom: 36px !important; }
+        }
+        @media (min-width: 768px) and (max-width: 900px) {
+          #planos .planos-steps-grid { max-width: 560px !important; margin: 0 auto !important; }
         }
       `}</style>
     </section>

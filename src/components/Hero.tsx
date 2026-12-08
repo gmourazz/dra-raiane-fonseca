@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion'
 import { ChevronDown, Heart, Award, Clock, Activity } from 'lucide-react'
 import WhatsAppIcon from './WhatsAppIcon'
-import heroFoto from '../assets/home-inicial.jpeg'
-import heroSecundaria from '../assets/home-secundaria.jpeg'
+import { trackWhatsAppClick } from '../lib/analytics'
+import heroFoto from '../assets/home-inicial.webp'
+import heroSecundaria from '../assets/home-secundaria.webp'
 
 const WA = 'https://wa.me/5522998491818?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20trabalho%20da%20dra.%20Raiane.%20%F0%9F%AB%80'
 
@@ -154,7 +155,7 @@ export default function Hero() {
             className="hero-ctas"
           style={{ display: 'flex', gap: 12, flexWrap: 'nowrap' }}
           >
-            <a href={WA} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
+            <a href={WA} target="_blank" rel="noopener noreferrer" className="btn-whatsapp" onClick={() => trackWhatsAppClick('hero')}>
               <WhatsAppIcon size={17} />
               Agendar Consulta
             </a>

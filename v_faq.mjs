@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 820, height: 1200 } });
+await page.goto('http://localhost:4173/', { waitUntil: 'networkidle' });
+await page.evaluate(() => document.fonts.ready);
+const el = await page.$('#faq .container');
+await el.scrollIntoViewIfNeeded();
+await page.waitForTimeout(1000);
+await el.screenshot({ path: '/tmp/faq_tablet_final.png' });
+await browser.close();

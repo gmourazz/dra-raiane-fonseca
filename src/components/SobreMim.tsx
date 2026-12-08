@@ -1,8 +1,8 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { Heart, Shield, Target, Medal } from 'lucide-react'
-import sobreMimFoto from '../assets/sobre-mim-raiane.jpeg'
-import sobreMimDois from '../assets/sobre-mim-dois.jpeg'
+import sobreMimFoto from '../assets/sobre-mim-raiane.webp'
+import sobreMimDois from '../assets/sobre-mim-dois.webp'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 36 },

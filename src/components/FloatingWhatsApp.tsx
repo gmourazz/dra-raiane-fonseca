@@ -1,4 +1,5 @@
 import WhatsAppIcon from './WhatsAppIcon'
+import { trackWhatsAppClick } from '../lib/analytics'
 
 const WA = 'https://wa.me/5522998491818?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20trabalho%20da%20dra.%20Raiane.%20%F0%9F%AB%80'
 
@@ -28,6 +29,7 @@ export default function FloatingWhatsApp() {
       }}
       onMouseEnter={e => (e.currentTarget.style.transform = 'scale(1.1)')}
       onMouseLeave={e => (e.currentTarget.style.transform = 'scale(1)')}
+      onClick={() => trackWhatsAppClick('floating_button')}
     >
       <WhatsAppIcon size={26} />
     </a>

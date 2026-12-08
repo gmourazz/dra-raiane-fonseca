@@ -1,7 +1,7 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { GraduationCap } from 'lucide-react'
-import formacaoFoto from '../assets/formacao-academica-raiane.jpeg'
+import formacaoFoto from '../assets/formacao-academica-raiane.webp'
 
 const items = [
   { period: '2011 – 2017', title: 'Graduação em Medicina',          institution: 'UFRJ / Macaé',                                              detail: 'CRM: 52.110051-3', color: '#355c65' },

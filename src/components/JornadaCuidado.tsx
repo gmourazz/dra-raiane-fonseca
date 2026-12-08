@@ -2,7 +2,8 @@ import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { Heart, Activity, Stethoscope, CheckCircle2 } from 'lucide-react'
 import WhatsAppIcon from './WhatsAppIcon'
-import fotoJornada from '../assets/foto-raiane-jornada.jpeg'
+import fotoJornada from '../assets/foto-raiane-jornada.webp'
+import { trackWhatsAppClick } from '../lib/analytics'
 
 const WA = 'https://wa.me/5522998491818?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20trabalho%20da%20dra.%20Raiane.%20%F0%9F%AB%80'
 
@@ -147,7 +148,7 @@ export default function JornadaCuidado() {
             transition={{ delay: 0.6, duration: 0.6 }}
             style={{ marginTop: 32 }}
           >
-            <a href={WA} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
+            <a href={WA} target="_blank" rel="noopener noreferrer" className="btn-whatsapp" onClick={() => trackWhatsAppClick('jornada_cuidado')}>
               <WhatsAppIcon size={17} />
               Agendar Consulta Particular
             </a>

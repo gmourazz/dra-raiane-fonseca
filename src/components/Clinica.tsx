@@ -1,16 +1,16 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence, useInView } from 'framer-motion'
 import { MapPin, ChevronLeft, ChevronRight, X } from 'lucide-react'
-import featuredImg from '../assets/consultorio/consultorio-novo-03.jpeg'
-import c01 from '../assets/consultorio/consultorio-01.jpeg'
-import c02 from '../assets/consultorio/consultorio-02.jpeg'
-import c05 from '../assets/consultorio/consultorio-05.jpeg'
-import c06 from '../assets/consultorio/consultorio-06.jpeg'
-import c07 from '../assets/consultorio/consultorio-07.jpeg'
-import c08 from '../assets/consultorio/consultorio-08.jpeg'
-import cNovo from '../assets/consultorio/consultorio-novo.jpeg'
-import cNovo2 from '../assets/consultorio/consultorio-novo-2.jpeg'
-import medalhas from '../assets/medalhas.jpg'
+import featuredImg from '../assets/consultorio/consultorio-novo-03.webp'
+import c01 from '../assets/consultorio/consultorio-01.webp'
+import c02 from '../assets/consultorio/consultorio-02.webp'
+import c05 from '../assets/consultorio/consultorio-05.webp'
+import c06 from '../assets/consultorio/consultorio-06.webp'
+import c07 from '../assets/consultorio/consultorio-07.webp'
+import c08 from '../assets/consultorio/consultorio-08.webp'
+import cNovo from '../assets/consultorio/consultorio-novo.webp'
+import cNovo2 from '../assets/consultorio/consultorio-novo-2.webp'
+import medalhas from '../assets/medalhas.webp'
 
 const gallery = [
   { src: cNovo },
@@ -320,11 +320,15 @@ export default function Clinica() {
 
       <style>{`
         .clinica-thumb-img:hover { transform: scale(1.05); }
-        @media (max-width: 900px) {
+        @media (max-width: 767px) {
           #clinica .container > div:first-child { grid-template-columns: 1fr !important; gap: 28px !important; }
           #clinica .container > div:first-child > div:last-child { order: -1 !important; }
           #clinica .container > div:first-child > div:last-child img { height: 320px !important; object-position: center 35% !important; }
           #clinica .container > div:first-child > div:last-child > div:first-child { display: none !important; }
+        }
+        @media (min-width: 768px) and (max-width: 900px) {
+          #clinica .container > div:first-child { grid-template-columns: 1.1fr 0.9fr !important; gap: 32px !important; }
+          #clinica .container > div:first-child > div:last-child img { height: auto !important; aspect-ratio: 1 / 1 !important; object-position: center 35% !important; }
         }
         @media (max-width: 600px) {
           .clinica-gallery-grid { grid-template-columns: repeat(2, 1fr) !important; }

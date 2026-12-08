@@ -1,7 +1,7 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { Target, Star, Leaf } from 'lucide-react'
-import nossaEssencia from '../assets/nossa-esencia-raiane.jpeg'
+import nossaEssencia from '../assets/nossa-esencia-raiane.webp'
 
 const cards = [
   { icon: Target, title: 'Missão', color: 'var(--teal)',    bg: 'rgba(53,92,101,0.06)',  border: 'var(--teal)',    text: 'Transformar vidas através do cuidado em saúde, despertando consciência e guiando cada pessoa a assumir o protagonismo da própria vida.' },
